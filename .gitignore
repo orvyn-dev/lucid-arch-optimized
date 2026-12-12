@@ -1,0 +1,14 @@
+*.pkg.tar.*
+*.qslog
+*.log
+*.json
+*.zip
+*.tar.*
+.env
+.env.*
+*.pem
+*.key
+*diagnostics*.txt
+*phase2*.txt
+backups/
+.config/
