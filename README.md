@@ -51,6 +51,10 @@ bash scripts/backup.sh
 
 Backups are local, potentially private, and stored outside this repository. The patch script prints its own backup directory. To undo just the Lua edits, copy `animations.lua` and `decorations.lua` from that directory into `~/.config/hypr/modules/` and run `hyprctl reload`. Check `hyprctl configerrors`. Do not copy an entire old config over a newer Lucid version without review.
 
+## Development environment
+
+See the [development setup guide](docs/development.md) for Git, Python/uv, C/C++, Go, Node.js/TypeScript, Zed and rootless Podman. The guide contains sanitized reproduction steps and test limitations, not private configuration backups. Virtual machines are optional and were deferred.
+
 ## Maintenance
 
 After Arch updates, check `quickshell --private-check-compat`, `hyprctl configerrors`, and `swapon --show`. Lucid updates may replace edited files. Review upstream differences before reapplying. Keep a local backup of any rebuilt package matching the installed Qt version; do not freeze Qt or use partial upgrades. If performance remains good, avoid unnecessary further tuning.
