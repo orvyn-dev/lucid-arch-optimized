@@ -2,6 +2,21 @@
 
 Personal reproducibility guide for [Lucid](https://github.com/Sn3akyy1/lucid) on Arch Linux. This is an independent tuning companion, not a fork or replacement for Lucid. Install Lucid using its upstream instructions first. Tested baseline (12 December 2026): Dell Latitude 5300, i5-8365U, Intel UHD 620, 8 GB RAM, Hyprland 0.57.2 (Lua configuration), Quickshell 0.3.2, Qt 6.12.1, dual 1080p displays at 60 and 144 Hz. The user reported no noticeable lag after tuning. Other releases/hardware may differ.
 
+## Rebuild roadmap
+
+| Stage | Guide |
+| --- | --- |
+| 1. UEFI installation and dual boot | [Installation](docs/installation.md) |
+| 2. Desktop, graphics, audio, network, firewall, power | [Workstation setup](docs/workstation.md) |
+| 3. Lucid tuning and ZRAM | Quick start below |
+| 4. Qt/Quickshell repair, only if needed | [Compatibility repair](docs/quickshell.md) |
+| 5. Development and containers | [Development](docs/development.md) |
+| 6. Cybersecurity and networking | [Security](docs/security.md) |
+| 7. Updates, verification and disaster recovery | [Maintenance](docs/maintenance.md) |
+| 8. Dated results and limitations | [Benchmarks and final audit](docs/benchmarks.md) |
+
+Final audit (14 December 2026): normal-kernel reboot verified desktop, ZRAM, kernel hardening, Wi-Fi and backup integrity. VPN connection/disconnection and browser DNS/WebRTC tests passed within the tested sessions. Balanced was selected for everyday use after the last reboot; Performance remains available. The project is complete within the documented setup scope, not an exhaustive security certification or a tested bare-metal restore.
+
 ## Quick start
 
 Run as your normal desktop user from this repository, in a terminal inside Hyprland. Scripts explicitly use Bash; they can be launched from Fish too.
@@ -60,6 +75,9 @@ See the [development setup guide](docs/development.md) for Git, Python/uv, C/C++
 See the [security setup guide](docs/security.md) for network diagnostics, authorized localhost testing, Wireshark permissions, Lynis and arch-audit, selective kernel hardening, and documented limitations. Raw security reports and recovery archives are not published here.
 
 ## Maintenance
+
+Follow the [maintenance and recovery checklist](docs/maintenance.md) for rolling-release updates, storage and thermal checks, verification and recovery planning.
+
 
 After Arch updates, check `quickshell --private-check-compat`, `hyprctl configerrors`, and `swapon --show`. Lucid updates may replace edited files. Review upstream differences before reapplying. Keep a local backup of any rebuilt package matching the installed Qt version; do not freeze Qt or use partial upgrades. If performance remains good, avoid unnecessary further tuning.
 
