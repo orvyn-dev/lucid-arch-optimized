@@ -55,6 +55,10 @@ Backups are local, potentially private, and stored outside this repository. The 
 
 See the [development setup guide](docs/development.md) for Git, Python/uv, C/C++, Go, Node.js/TypeScript, Zed and rootless Podman. The guide contains sanitized reproduction steps and test limitations, not private configuration backups. Virtual machines are optional and were deferred.
 
+## Cybersecurity and networking
+
+See the [security setup guide](docs/security.md) for network diagnostics, authorized localhost testing, Wireshark permissions, Lynis and arch-audit, selective kernel hardening, and documented limitations. Raw security reports and recovery archives are not published here.
+
 ## Maintenance
 
 After Arch updates, check `quickshell --private-check-compat`, `hyprctl configerrors`, and `swapon --show`. Lucid updates may replace edited files. Review upstream differences before reapplying. Keep a local backup of any rebuilt package matching the installed Qt version; do not freeze Qt or use partial upgrades. If performance remains good, avoid unnecessary further tuning.
