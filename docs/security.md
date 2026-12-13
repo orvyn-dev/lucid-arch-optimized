@@ -146,7 +146,7 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-Post-reboot persistence and VPN reconnect after the final changes are still to be tested. If a setting causes a regression, restore the corresponding backed-up configuration, restore its previous runtime value or reboot, and verify. Do not disable kernel module loading globally. The tested machine retained restricted SysRq 16, unprivileged BPF disabled with value 2, the existing BPF JIT setting and martian logging defaults. No global PAM, USB, compiler or SSH permission changes were made.
+Post-reboot persistence was confirmed on the normal kernel on 14 December 2026. VPN reconnection and clean disconnection passed afterwards, with IPv4 routing through proton0, no observed browser IPv4/IPv6 or WebRTC exposure of the ISP address, and all 12 extended DNS test results labeled ProtonVPN. Independent system-wide IPv6 routing and unexpected tunnel failure were not tested. See [workstation setup](workstation.md#network-and-vpn). If a setting causes a regression, restore the corresponding backed-up configuration, restore its previous runtime value or reboot, and verify. Do not disable kernel module loading globally. The tested machine retained restricted SysRq 16, unprivileged BPF disabled with value 2, the existing BPF JIT setting and martian logging defaults. No global PAM, USB, compiler or SSH permission changes were made.
 
 ## Security audit and maintenance
 
